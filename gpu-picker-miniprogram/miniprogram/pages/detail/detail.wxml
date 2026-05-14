@@ -1,0 +1,31 @@
+<view style="padding: 24rpx;">
+  <view wx:if="{{error}}" class="card" style="padding: 18rpx;">
+    <view style="color:#B91C1C;">{{error}}</view>
+  </view>
+
+  <view wx:if="{{gpu}}" class="card" style="padding: 22rpx;">
+    <view style="font-size: 38rpx; font-weight: 900;">{{gpu.name}}</view>
+    <view class="muted" style="margin-top: 10rpx;">{{gpu.publisher}} · {{gpu.brand}} · {{gpu.vramGB}}GB</view>
+
+    <view style="margin-top: 18rpx; display:flex; justify-content:space-between; align-items:center;">
+      <view style="font-size: 40rpx; font-weight: 900;">¥{{gpu.price}}</view>
+      <view class="muted">功耗 {{gpu.powerW}}W</view>
+    </view>
+
+    <view style="margin-top: 18rpx;">
+      <view style="font-weight: 700; margin-bottom: 10rpx;">功能</view>
+      <view class="muted">{{gpu.featuresText}}</view>
+    </view>
+
+    <view style="margin-top: 18rpx;">
+      <view style="font-weight: 700; margin-bottom: 10rpx;">兼容性</view>
+      <view class="muted">建议电源：{{gpu.recommendedPsuW}}W，长度：{{gpu.lengthMM}}mm</view>
+    </view>
+
+    <view style="margin-top: 24rpx; display:flex; gap: 14rpx;">
+      <button class="btn-primary" bindtap="choose" style="flex:1;">选择此显卡</button>
+      <button plain="true" bindtap="goRecommend" style="flex:1; border-radius:12rpx;">去预算推荐</button>
+    </view>
+  </view>
+</view>
+

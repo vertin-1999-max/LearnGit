@@ -1,0 +1,37 @@
+<view style="padding: 24rpx;">
+  <view wx:if="{{inputDisplay}}" class="card" style="padding: 18rpx; margin-bottom: 18rpx;">
+    <view style="font-weight: 800;">本次条件</view>
+    <view class="muted" style="margin-top: 8rpx;">
+      预算 ¥{{inputDisplay.budget}} · CPU {{inputDisplay.cpuTierText}} · 电源 {{inputDisplay.psuWatt}}W · 分辨率 {{inputDisplay.resolutionText}} · 品牌 {{inputDisplay.preferBrandText}}
+    </view>
+    <view style="margin-top: 14rpx; display:flex; gap: 14rpx;">
+      <button size="mini" plain="true" bindtap="restart" style="border-radius:12rpx;">修改条件</button>
+      <button size="mini" plain="true" bindtap="run" style="border-radius:12rpx;">重新计算</button>
+    </view>
+  </view>
+
+  <view wx:if="{{error}}" class="card" style="padding: 18rpx; margin-bottom: 18rpx;">
+    <view style="color:#B91C1C;">{{error}}</view>
+  </view>
+
+  <view wx:for="{{list}}" wx:key="_id" class="card" style="padding: 18rpx; margin-bottom: 14rpx;" bindtap="goDetail" data-id="{{item._id}}">
+    <view style="display:flex; justify-content:space-between; gap: 14rpx;">
+      <view style="flex:1;">
+        <view style="font-size: 32rpx; font-weight: 800;">{{index+1}}. {{item.name}}</view>
+        <view class="muted" style="margin-top: 6rpx;">¥{{item.price}} · {{item.vramGB}}GB · {{item.publisher}}</view>
+        <view class="muted" style="margin-top: 6rpx;">{{item.featuresText}}</view>
+        <view wx:if="{{item.hasNotes}}" class="muted" style="margin-top: 8rpx;">
+          <view wx:for="{{item.notes}}" wx:key="*this">- {{item}}</view>
+        </view>
+      </view>
+      <view style="text-align:right;">
+        <view style="font-weight: 900;">Score</view>
+        <view style="font-size: 28rpx; font-weight: 800;">{{item.scoreText}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{!loading && list.length===0 && !error}}" class="muted" style="text-align:center; padding: 40rpx 0;">
+    无可推荐的显卡：预算内暂无数据或筛选条件过严
+  </view>
+</view>

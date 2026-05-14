@@ -1,0 +1,52 @@
+<view style="padding: 24rpx;">
+  <view class="card" style="padding: 20rpx; margin-bottom: 18rpx;">
+    <view style="display:flex; gap: 14rpx; align-items:center;">
+      <input
+        value="{{keyword}}"
+        placeholder="搜索型号/关键词（如 4070、16GB）"
+        confirm-type="search"
+        bindinput="onKeywordInput"
+        bindconfirm="onKeywordConfirm"
+        style="flex: 1; background:#F9FAFB; border-radius: 12rpx; padding: 16rpx 18rpx;"
+      />
+      <button class="btn-primary" size="mini" bindtap="goRecommend">推荐</button>
+    </view>
+
+    <view style="display:flex; gap: 14rpx; align-items:center; margin-top: 16rpx;">
+      <picker mode="selector" range="{{brandOptions}}" range-key="label" bindchange="onBrandChange">
+        <view style="background:#F9FAFB; border-radius: 12rpx; padding: 16rpx 18rpx;">
+          品牌：{{brandLabel}}
+        </view>
+      </picker>
+      <view style="flex:1;"></view>
+      <button size="mini" plain="true" bindtap="onClearFilter">清空筛选</button>
+    </view>
+
+    <view style="margin-top: 16rpx;">
+      <view class="muted" style="margin-bottom: 10rpx;">价格上限（可选）{{maxPriceDisplay}}</view>
+      <slider min="1000" max="20000" step="500" value="{{maxPriceSliderValue}}" bindchange="onMaxPriceInput" />
+    </view>
+  </view>
+
+  <view wx:if="{{error}}" class="card" style="padding: 18rpx; margin-bottom: 18rpx;">
+    <view style="color:#B91C1C;">{{error}}</view>
+  </view>
+
+  <view wx:for="{{list}}" wx:key="_id" class="card" style="padding: 18rpx; margin-bottom: 14rpx;" bindtap="goDetail" data-id="{{item._id}}">
+    <view style="display:flex; align-items:flex-start; justify-content:space-between; gap: 14rpx;">
+      <view style="flex:1;">
+        <view style="font-size: 32rpx; font-weight: 700;">{{item.name}}</view>
+        <view class="muted" style="margin-top: 6rpx;">{{item.publisher}} · {{item.brand}} · {{item.vramGB}}GB</view>
+        <view class="muted" style="margin-top: 6rpx;">{{item.featuresText}}</view>
+      </view>
+      <view style="text-align:right;">
+        <view style="font-size: 32rpx; font-weight: 800;">¥{{item.price}}</view>
+        <view class="muted" style="margin-top: 6rpx;">功耗 {{item.powerW}}W</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{!loading && list.length === 0 && !error}}" class="muted" style="text-align:center; padding: 40rpx 0;">
+    暂无数据，请先导入 gpus 集合种子数据
+  </view>
+</view>

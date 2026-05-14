@@ -1,0 +1,55 @@
+<view style="padding: 24rpx;">
+  <view wx:if="{{selectedGpu}}" class="card" style="padding: 18rpx; margin-bottom: 18rpx;">
+    <view style="display:flex; align-items:flex-start; justify-content:space-between; gap: 14rpx;">
+      <view style="flex:1;">
+        <view style="font-weight: 800;">已选择心仪显卡</view>
+        <view style="margin-top: 6rpx;">{{selectedGpu.name}}</view>
+        <view class="muted" style="margin-top: 6rpx;">¥{{selectedGpu.price}} · {{selectedGpu.vramGB}}GB</view>
+      </view>
+      <button size="mini" plain="true" bindtap="clearSelectedGpu" style="border-radius:12rpx;">取消</button>
+    </view>
+  </view>
+
+  <view class="card" style="padding: 20rpx;">
+    <view style="font-weight: 800; margin-bottom: 14rpx;">输入预算与配置</view>
+
+    <view style="margin-bottom: 14rpx;">
+      <view class="muted" style="margin-bottom: 8rpx;">预算（元）</view>
+      <input type="number" value="{{budget}}" bindinput="onBudgetInput" style="background:#F9FAFB; border-radius: 12rpx; padding: 16rpx 18rpx;" />
+    </view>
+
+    <view style="margin-bottom: 14rpx;">
+      <view class="muted" style="margin-bottom: 8rpx;">CPU 档位</view>
+      <picker mode="selector" range="{{cpuTierOptions}}" range-key="label" bindchange="onCpuTierChange">
+        <view style="background:#F9FAFB; border-radius: 12rpx; padding: 16rpx 18rpx;">
+          {{cpuTierLabel}}
+        </view>
+      </picker>
+    </view>
+
+    <view style="margin-bottom: 14rpx;">
+      <view class="muted" style="margin-bottom: 8rpx;">电源功率（W）</view>
+      <input type="number" value="{{psuWatt}}" bindinput="onPsuInput" style="background:#F9FAFB; border-radius: 12rpx; padding: 16rpx 18rpx;" />
+    </view>
+
+    <view style="margin-bottom: 14rpx;">
+      <view class="muted" style="margin-bottom: 8rpx;">目标分辨率</view>
+      <picker mode="selector" range="{{resolutionOptions}}" range-key="label" bindchange="onResolutionChange">
+        <view style="background:#F9FAFB; border-radius: 12rpx; padding: 16rpx 18rpx;">
+          {{resolutionLabel}}
+        </view>
+      </picker>
+    </view>
+
+    <view style="margin-bottom: 18rpx;">
+      <view class="muted" style="margin-bottom: 8rpx;">偏好品牌（可选）</view>
+      <picker mode="selector" range="{{brandOptions}}" range-key="label" bindchange="onBrandChange">
+        <view style="background:#F9FAFB; border-radius: 12rpx; padding: 16rpx 18rpx;">
+          {{preferBrandLabel}}
+        </view>
+      </picker>
+    </view>
+
+    <button class="btn-primary" bindtap="submit">生成推荐</button>
+  </view>
+</view>

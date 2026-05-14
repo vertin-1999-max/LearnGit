@@ -1,0 +1,4 @@
+button[plain] {
+  border-radius: 12rpx;
+}
+

@@ -1,0 +1,23 @@
+page {
+  background: #f3f4f6;
+  color: #111827;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 14rpx;
+  box-shadow: 0 10rpx 26rpx rgba(0, 0, 0, 0.06);
+}
+
+.btn-primary {
+  background: #111827;
+  color: #ffffff;
+  border-radius: 12rpx;
+}
+
+.muted {
+  color: #6b7280;
+}
+
